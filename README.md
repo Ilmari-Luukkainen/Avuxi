@@ -55,12 +55,12 @@ Sivun footerissa on **Tietosuoja**-painike, joka avaa tietosuojaselosteen modaal
 1. **Isännöinti** – taloyhtiön nimi, yhteyshenkilö, sähköposti, puhelin (valinnainen), huoneistojen lukumäärä (valinnainen), tämänhetkinen isännöitsijätilanne (valinnainen) ja viesti.
 2. **Tilitoimisto** – yrityksen nimi, yhteyshenkilö, sähköposti, puhelin (valinnainen), kirjanpidon nykytila (valinnainen) ja viesti. Palvelu ei rajaudu taloyhtiöihin, vaan sopii mille tahansa yritykselle.
 
-Lomakkeen lähettäminen ei tee verkkopyyntöä palvelimelle. Selain avaa käyttäjän oman sähköpostiohjelman esitäytetyllä viestillä osoitteeseen `toimisto@avuxi.fi`:
+Lomakkeen lähettäminen ei tee verkkopyyntöä palvelimelle. Selain avaa käyttäjän oman sähköpostiohjelman esitäytetyllä viestillä osoitteeseen `ilmari.luukkainen@gmail.com` (testiosoite; muut sivun yhteydenotot käyttävät osoitetta `toimisto@avuxi.fi`):
 
 - aihe: `Tarjouspyyntö – Isännöinti: <taloyhtiö>` tai `Tarjouspyyntö – Tilitoimisto: <yritys>`
 - runko: kaikki täytetyt kentät otsikoituina
 
-Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, jolla viestin voi avata uudelleen tai lähettää suoraan osoitteeseen `toimisto@avuxi.fi`. Lomakkeen tiedot säilyvät vain selaimen muistissa lomakkeen ollessa auki, eikä niitä tallenneta selaimen tallennustilaan.
+Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, jolla viestin voi avata uudelleen tai lähettää suoraan osoitteeseen `ilmari.luukkainen@gmail.com`. Lomakkeen tiedot säilyvät vain selaimen muistissa lomakkeen ollessa auki, eikä niitä tallenneta selaimen tallennustilaan.
 
 ## Saavutettavuus
 

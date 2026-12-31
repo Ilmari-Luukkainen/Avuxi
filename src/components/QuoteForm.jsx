@@ -55,7 +55,7 @@ function buildMailto(topic, form) {
     form.company.trim() || form.name.trim()
   }`
 
-  return `mailto:toimisto@avuxi.fi?subject=${encodeURIComponent(
+  return `mailto:ilmari.luukkainen@gmail.com?subject=${encodeURIComponent(
     subject,
   )}&body=${encodeURIComponent(lines.join('\n'))}`
 }
@@ -233,7 +233,7 @@ function QuoteForm({ topic, onBack }) {
             tarjouspyynnöllä. Jos se ei avautunut,{' '}
             <a href={mailtoHref}>avaa viesti uudelleen</a> tai lähetä
             sähköpostia suoraan osoitteeseen{' '}
-            <a href="mailto:toimisto@avuxi.fi">toimisto@avuxi.fi</a>.
+            <a href="mailto:ilmari.luukkainen@gmail.com">ilmari.luukkainen@gmail.com</a>.
           </p>
         )}
       </form>
