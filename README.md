@@ -16,7 +16,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 - Ei backendiä, tietokantaa, palvelinriippuvuuksia eikä `.env`-tiedostoja
 - Ei evästeitä, analytiikkaa, kolmannen osapuolen skriptejä, ulkoisia CDN-fontteja tai muita ulkoisia latauksia
 - Tyylit omassa CSS-tiedostossa (`src/index.css`), järjestelmän fontit
-- Julkaisu GitHub Pagesiin GitHub Actions -workflow'lla
+- Julkaisu GitHub Pagesiin `gh-pages`-haarasta (Deploy from a branch); workflow päivittää haaran automaattisesti
 
 ## Sivun rakenne
 
@@ -42,7 +42,7 @@ Sivusto on **täysin evästevapaa**:
 
 - ei evästeitä (`document.cookie`), ei `localStorage`- eikä `sessionStorage`-tallennusta
 - ei analytiikkaa, seurantaa eikä mainosverkostoja
-- ei ulkoisia CDN- tai fonttipalveluita; kaikki tiedostot tarjoillaan omasta `dist`-kansiosta
+- ei ulkoisia CDN- tai fonttipalveluita; kaikki tiedostot tarjoillaan omasta `gh-pages`-haaraan viedystä käännöksestä
 - ei palvelinlähetystä eikä tietojen tallennusta palvelimelle
 - ei evästebanneria, koska evästeitä ei käytetä
 
@@ -74,16 +74,18 @@ Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, joll
 
 - `index.html`: `lang="fi"`, kuvaava otsikko ja meta description, canonical, Open Graph -perustiedot sekä JSON-LD (`AccountingService` ja `FAQPage`).
 - JSON-LD:n UKK-sisältö vastaa `src/components/Faq.jsx`-komponentin sisältöä.
-- `public/robots.txt`, `public/sitemap.xml` ja `public/favicon.svg` kopioituvat sellaisenaan tuotantokäännökseen.
+- `public/robots.txt`, `public/sitemap.xml`, `public/favicon.svg` ja `public/.nojekyll` kopioituvat sellaisenaan tuotantokäännökseen.
 - Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml) viittaavat osoitteeseen `https://ilmari-luukkainen.github.io/Avuxi/`.
 
 ## Projektin rakenne
 
 ```text
 .
-├── .github/workflows/deploy.yml   # GitHub Pages -julkaisu
+├── .github/workflows/deploy.yml   # Build + push gh-pages-haaraan
 ├── index.html                     # HTML-pohja, meta-tiedot ja JSON-LD
-├── public/                        # robots.txt, sitemap.xml, favicon.svg
+├── public/                        # robots.txt, sitemap.xml, favicon.svg, .nojekyll
+├── scripts/
+│   └── publish-gh-pages.mjs       # Manuaalinen npm run deploy -julkaisu
 ├── src/
 │   ├── App.jsx                    # Sivun rakenne ja modaalien tila
 │   ├── main.jsx                   # React-käynnistys
@@ -120,30 +122,42 @@ npm run preview
 
 ## GitHub Pages -julkaisu
 
-Julkaisu hoituu `.github/workflows/deploy.yml`-workflow'lla, joka käynnistyy jokaisella `main`-haaran pushilla (sekä tarvittaessa manuaalisesti Actions-välilehdeltä).
+Julkaisu tapahtuu GitHub Pagesin **Deploy from a branch** -tilassa `gh-pages`-haarasta:
+
+- `main`-haara sisältää lähdekoodin.
+- `.github/workflows/deploy.yml` (workflow **Publish to gh-pages**) rakentaa sivuston jokaisella `main`-haaran pushilla ja pushaa valmiin `dist/`-kansion `gh-pages`-haaran juureen. `main` pysyy puhtaana eikä `dist/`-kansiota committoida sinne.
+- GitHub Pages julkaisee `gh-pages`-haaran juuren sellaisenaan. `.nojekyll`-tiedosto varmistaa, ettei Jekyll käsittele tiedostoja.
 
 Workflow:
 
 1. asentaa riippuvuudet komennolla `npm ci` (siksi `package-lock.json` on pidettävä mukana commitsa),
 2. rakentaa sivuston komennolla `npm run build`,
-3. lataa `dist/`-kansion Pages-artifactina,
-4. julkaisee sen GitHub Pagesiin.
+3. committoi `dist/`-kansion sisällön ja force-pushaa sen `gh-pages`-haaraan.
 
-Ensimmäinen julkaisu:
+### Ensimmäinen käyttöönotto
+
+1. Pushaa `main`-haara (tai aja Actions-välilehdeltä **Publish to gh-pages → Run workflow**). Workflow luo `gh-pages`-haaran.
+   Voit vaihtoehtoisesti ajaa paikallisesti `npm run deploy`, joka tekee buildin ja pushaa `gh-pages`-haaran.
+2. GitHubissa: **Settings → Pages → Build and deployment**
+   - **Source:** Deploy from a branch
+   - **Branch:** `gh-pages`
+   - **Folder:** `/ (root)`
+   - Tallenna **Save**.
+3. Tarkista **Actions**-välilehdeltä, että **Publish to gh-pages** onnistuu ja että **pages build and deployment** julkaisee `gh-pages`-haaran.
+
+### Manuaalinen julkaisu
 
 ```bash
-git add .
-git commit -m "Julkaise Avuxi-verkkosivu"
-git push -u origin main
+npm run deploy
 ```
 
-Ennen tai jälkeen pushin tarkista GitHubissa:
+Komento rakentaa sivuston ja pushaa `dist/`-kansion `gh-pages`-haaraan. Force-push korvaa haaran sisällön, joten haaraan ei pidä tehdä käsin muutoksia. Vaatii, että `origin`-remote ja git-tunnistautuminen ovat kunnossa.
 
-- **Settings → Pages → Build and deployment → Source: GitHub Actions**
-- **Actions**-välilehdeltä, että workflow **Deploy to GitHub Pages** onnistuu sekä `build`- että `deploy`-vaiheen osalta
-- **Settings → Environments → github-pages**, että `main`-haara on sallittu julkaisuympäristössä
+### Julkaisun tarkistus
 
-Julkaistu sivu: **https://ilmari-luukkainen.github.io/Avuxi/**
+- **Actions → Publish to gh-pages** onnistuu jokaisella `main`-pushilla.
+- **Actions → pages build and deployment** onnistuu ja julkaisee `gh-pages`-haaran.
+- Julkaistu sivu: **https://ilmari-luukkainen.github.io/Avuxi/**
 
 Jos sivusto joskus siirretään omaan verkkotunnukseen tai eri repositorioon, päivitä samalla kertaa:
 
