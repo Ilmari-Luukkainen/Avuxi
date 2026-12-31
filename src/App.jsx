@@ -8,6 +8,7 @@ import Faq from './components/Faq.jsx'
 import QuoteCta from './components/QuoteCta.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import BackToTop from './components/BackToTop.jsx'
 import QuoteFormDialog from './components/QuoteFormDialog.jsx'
 import NoticeDialog from './components/NoticeDialog.jsx'
 import PrivacyDialog from './components/PrivacyDialog.jsx'
@@ -37,6 +38,7 @@ function App() {
         <Contact />
       </main>
       <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+      <BackToTop />
       {quoteFormOpen && (
         <QuoteFormDialog onClose={() => setQuoteFormOpen(false)} />
       )}

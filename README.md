@@ -35,6 +35,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 | `QuoteForm.jsx` | Lomakekentät ja `mailto:`-viestin muodostus. |
 | `Contact.jsx` | Yhteystiedot ja yhteyshenkilö. |
 | `Footer.jsx` | Copyright-rivi ja Tietosuoja-painike. |
+| `BackToTop.jsx` | Mobiilin ja tabletin ”Takaisin sivun alkuun” -painike, joka näkyy vieritettäessä. |
 | `PrivacyDialog.jsx` | Tietosuojaseloste modaali-ikkunassa. |
 
 Sivun osioiden järjestys on: yläpalkki, hero, tietoa meistä, palvelut, ilmoitukset, UKK, pyydä tarjous, yhteystiedot ja footer. Modaalit avautuvat vasta käyttäjän toiminnosta, eivät osana sivun rakennetta.
@@ -87,6 +88,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 - Taustasivun vieritys lukitaan modaalin ollessa auki.
 - Lomakkeilla on näkyvät otsikot ja nimetyt kentät; fokus siirtyy avattaessa ensimmäiseen valintaan tai kenttään.
 - Sivulla on "Siirry sisältöön" -ohituslinkki, näkyvät fokustyylit ja `prefers-reduced-motion` -tuki.
+- Mobiilissa ja tabletissa (enintään 960 px) näkyy vieritettäessä **Ylös**-painike, joka vie takaisin sivun alkuun ja huomioi `prefers-reduced-motion` -asetuksen.
 - Hero-painikkeet näkyvät mobiilissa (enintään 860 px) ja piilotetaan desktopissa (vähintään 861 px), jolloin yläpalkin Pyydä tarjous -painike on ensisijainen toiminto.
 
 ## SEO ja jakaminen
@@ -94,6 +96,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 - `index.html`: `lang="fi"`, kuvaava otsikko ja meta description, canonical, Open Graph -perustiedot sekä JSON-LD (`AccountingService` ja `FAQPage`).
 - JSON-LD:n UKK-sisältö vastaa `src/components/Faq.jsx`-komponentin sisältöä.
 - `public/robots.txt`, `public/sitemap.xml`, `public/favicon.svg` ja `public/.nojekyll` kopioituvat sellaisenaan tuotantokäännökseen.
+- Kuvatiedostot voi laittaa kansioon `public/images/`. Ne kopioituvat sellaisenaan julkaisuun ja löytyvät osoitteesta `/Avuxi/images/<tiedostonimi>`. React-komponentissa kuvan voi viitata esimerkiksi `src={`${import.meta.env.BASE_URL}images/kuva.jpg`}`.
 - Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml) viittaavat osoitteeseen `https://ilmari-luukkainen.github.io/Avuxi/`.
 
 ## Projektin rakenne
@@ -103,6 +106,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 ├── .github/workflows/deploy.yml   # Build + push gh-pages-haaraan
 ├── index.html                     # HTML-pohja, meta-tiedot ja JSON-LD
 ├── public/                        # robots.txt, sitemap.xml, favicon.svg, .nojekyll
+│   └── images/                    # Valmis kansio sivuston kuville
 ├── scripts/
 │   └── publish-gh-pages.mjs       # Manuaalinen npm run deploy -julkaisu
 ├── src/
