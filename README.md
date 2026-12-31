@@ -23,7 +23,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 | Komponentti | Sisältö |
 | --- | --- |
 | `Navbar.jsx` | Yläpalkki: logo, linkit Palvelut, Ilmoitukset, UKK, Yhteystiedot ja Pyydä tarjous -painike. Mobiilissa hamburger-valikko. |
-| `Hero.jsx` | Pääotsikko, slogan ja "Avuxi lyhyesti" -tietokortti. Mobiilissa myös Pyydä tarjous- ja Tutustu palveluihin -painikkeet, jotka on piilotettu desktop-näkymässä. |
+| `Hero.jsx` | Pääotsikko, slogan ja "Avuxi lyhyesti" -tietokortti satamakuvan päällä (`public/images/uusikaupunki-satama.jpg`). Mobiilissa myös Pyydä tarjous- ja Tutustu palveluihin -painikkeet, jotka on piilotettu desktop-näkymässä. |
 | `About.jsx` | Tietoa meistä / Isännöintipalvelut. |
 | `Services.jsx` | Palvelukortit: Taloyhtiön kirjanpito, Avoimuus ja Tekninen isännöinti. |
 | `Notices.jsx` | Ilmoitukset-osio: muutto-, vika-, häiriö-, osakasmuutostyöilmoitus sekä hallituksen/osakkaan ilmoitus tai tiedustelu. |

@@ -1,20 +1,27 @@
+const HERO_IMAGE = `url("${import.meta.env.BASE_URL}images/uusikaupunki-satama.jpg")`
+
 function Hero({ onOpenQuoteForm }) {
   return (
-    <section id="alku" className="hero" aria-labelledby="hero-title">
+    <section
+      id="alku"
+      className="hero"
+      style={{ '--hero-image': HERO_IMAGE }}
+      aria-labelledby="hero-title"
+    >
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">
             Isännöinti ja taloushallinto · Uusikaupunki ja Vakka-Suomi
           </p>
           <h1 id="hero-title">
-            Luotettavaa isännöintipalvelua Uudessakaupungissa ja Vakka-Suomessa
+            Ihmisläheistä isännöintipalvelua Uudessakaupungissa ja Vakka-Suomessa
           </h1>
           <p className="hero-slogan">
             Kaikki lähtee isännöitsijästä... jotta menosi saadaan kuriin.
           </p>
           <div className="hero-actions">
             <a
-              className="button button-primary"
+              className="button button-light"
               href="#tarjous"
               onClick={(event) => {
                 event.preventDefault()
