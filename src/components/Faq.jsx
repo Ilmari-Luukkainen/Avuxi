@@ -31,13 +31,8 @@ function Faq() {
         </div>
 
         <div className="faq-list">
-          {FAQ_ITEMS.map((item, index) => (
-            <details
-              key={item.question}
-              className="faq-item"
-              name="ukk"
-              open={index === 0}
-            >
+          {FAQ_ITEMS.map((item) => (
+            <details key={item.question} className="faq-item" name="ukk">
               <summary>{item.question}</summary>
               <p className="faq-answer">{item.answer}</p>
             </details>
