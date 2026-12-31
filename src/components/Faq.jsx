@@ -15,6 +15,11 @@ const FAQ_ITEMS = [
       'Ottakaa yhteyttä puhelimitse numeroon 040 7578 500 tai sähköpostilla osoitteeseen toimisto@avuxi.fi. Hinnoittelumme on selkeää ja läpinäkyvää, ja palvelun sisältö esitellään taloyhtiölle yksiselitteisesti. Tarjous ei sido taloyhtiötä mihinkään eikä aiheuta sille kuluja.',
   },
   {
+    question: 'Miten teen ilmoituksen isännöitsijälle?',
+    answer:
+      'Valitse Ilmoitukset-osiossa sopiva ilmoitustyyppi (muutto-, vika-, häiriö-, osakasmuutostyöilmoitus tai hallituksen/osakkaan ilmoitus) ja täytä lomake. Viesti avautuu oman sähköpostiohjelmasi esitäytettynä osoitteeseen toimisto@avuxi.fi, eikä tietoja tallenneta palvelimelle. Kiireellisissä asioissa soita numeroon 040 7578 500.',
+  },
+  {
     question: 'Miten saan yhteyden Avuxiin?',
     answer:
       'Soita numeroon 040 7578 500, lähetä sähköpostia osoitteeseen toimisto@avuxi.fi tai jätä yhteydenottopyyntö sivun lomakkeella. Lomake avaa oman sähköpostiohjelmasi valmiiksi täytetyllä viestillä, eikä tietoja tallenneta palvelimelle.',

@@ -577,6 +577,52 @@ h2 {
 }
 
 /* ==========================================================================
+   Ilmoitukset
+   ========================================================================== */
+
+.notices {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notices-header {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.notices-intro p {
+  margin: 0 0 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.notices-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.notices-urgent {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--color-accent-soft);
+  color: #1c433b;
+  font-size: 0.95rem;
+}
+
+.notices-urgent a {
+  color: #1c433b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notices-select-wrap {
+  margin-top: 1.15rem;
+}
+
+/* ==========================================================================
    UKK
    ========================================================================== */
 
@@ -1080,6 +1126,46 @@ h2 {
   line-height: 1.6;
 }
 
+.field-hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.form-privacy {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.form-privacy strong {
+  color: var(--color-primary-dark);
+}
+
+.form-alert {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--color-accent-soft);
+  color: #1c433b;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.form-alert a {
+  color: #1c433b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ==========================================================================
    Alapalkki
    ========================================================================== */
@@ -1228,6 +1314,10 @@ h2 {
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
     max-width: 42rem;
+  }
+
+  .notices-header {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

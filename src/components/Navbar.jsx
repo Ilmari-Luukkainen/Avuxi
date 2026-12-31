@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 const NAV_LINKS = [
   { href: '#palvelut', label: 'Palvelut' },
+  { href: '#ilmoitukset', label: 'Ilmoitukset' },
   { href: '#ukk', label: 'UKK' },
   { href: '#yhteystiedot', label: 'Yhteystiedot' },
   { href: '#tarjous', label: 'Pyydä tarjous', cta: true },

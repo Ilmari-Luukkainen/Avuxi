@@ -22,10 +22,13 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 
 | Komponentti | Sisältö |
 | --- | --- |
-| `Navbar.jsx` | Yläpalkki: logo, linkit Palvelut, UKK, Yhteystiedot ja Pyydä tarjous -painike. Mobiilissa hamburger-valikko. |
+| `Navbar.jsx` | Yläpalkki: logo, linkit Palvelut, Ilmoitukset, UKK, Yhteystiedot ja Pyydä tarjous -painike. Mobiilissa hamburger-valikko. |
 | `Hero.jsx` | Pääotsikko, slogan ja "Avuxi lyhyesti" -tietokortti. Mobiilissa myös Pyydä tarjous- ja Tutustu palveluihin -painikkeet, jotka on piilotettu desktop-näkymässä. |
 | `About.jsx` | Tietoa meistä / Isännöintipalvelut. |
 | `Services.jsx` | Palvelukortit: Taloyhtiön kirjanpito, Avoimuus ja Tekninen isännöinti. |
+| `Notices.jsx` | Ilmoitukset-osio: muutto-, vika-, häiriö-, osakasmuutostyöilmoitus sekä hallituksen/osakkaan ilmoitus tai tiedustelu. |
+| `NoticeDialog.jsx` | Ilmoitusmodaali: ilmoitustyypin valinta ja siirtyminen lomakkeeseen. |
+| `NoticeForm.jsx` | Ilmoituslomakkeen kentät ja `mailto:`-viestin muodostus. |
 | `Faq.jsx` | Usein kysytyt kysymykset natiivilla `<details>`-elementillä. |
 | `QuoteCta.jsx` | Tarjousnosto, jonka Pyydä tarjous -painike avaa tarjouslomakkeen. |
 | `QuoteFormDialog.jsx` | Modaali-ikkuna: ensin valinta Isännöinti / Tilitoimisto, sitten aihekohtainen lomake. |
@@ -34,7 +37,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 | `Footer.jsx` | Copyright-rivi ja Tietosuoja-painike. |
 | `PrivacyDialog.jsx` | Tietosuojaseloste modaali-ikkunassa. |
 
-Sivun osioiden järjestys on: yläpalkki, hero, tietoa meistä, palvelut, UKK, pyydä tarjous, yhteystiedot ja footer. Modaalit avautuvat vasta käyttäjän toiminnosta, eivät osana sivun rakennetta.
+Sivun osioiden järjestys on: yläpalkki, hero, tietoa meistä, palvelut, ilmoitukset, UKK, pyydä tarjous, yhteystiedot ja footer. Modaalit avautuvat vasta käyttäjän toiminnosta, eivät osana sivun rakennetta.
 
 ## Evästeettömyys ja tietosuoja
 
@@ -61,6 +64,22 @@ Lomakkeen lähettäminen ei tee verkkopyyntöä palvelimelle. Selain avaa käytt
 - runko: kaikki täytetyt kentät otsikoituina
 
 Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, jolla viestin voi avata uudelleen tai lähettää suoraan osoitteeseen `ilmari.luukkainen@gmail.com`. Lomakkeen tiedot säilyvät vain selaimen muistissa lomakkeen ollessa auki, eikä niitä tallenneta selaimen tallennustilaan.
+
+## Ilmoitukset (`mailto:`)
+
+**Ilmoitukset**-osio näyttää oletuksena vain esittelyn ja **Tee ilmoitus** -painikkeen. Painike avaa valintanäkymän, jossa ilmoitustyypit ovat piilossa, kunnes käyttäjä avaa sen. Ankkurilinkki `#ilmoitukset` on myös yläpalkissa ja mobiilivalikossa. Ilmoitustyyppejä on viisi:
+
+1. **Muuttoilmoitus** – taloyhtiö, huoneistonumero, muuttopäivä, uudet ja poistuvat asukkaat sekä saunavuoro- ja pysäköintitoiveet.
+2. **Vikailmoitus** – taloyhtiö, sijainti/huoneisto, kuvaus, kiireellisyys ja huolto- tai päivystyshuomiot. Kiireellisissä tilanteissa näytetään ohje soittaa numeroon 040 7578 500 tai hätänumeroon 112.
+3. **Häiriöilmoitus** – taloyhtiö, ajankohta ja lyhyt kuvaus ilman henkilöiden nimiä tai syytöksiä.
+4. **Osakasmuutostyöilmoitus** – taloyhtiö, huoneisto, työn tyyppi ja arvioitu aikataulu.
+5. **Hallituksen / osakkaan ilmoitus tai tiedustelu** – esimerkiksi hallituksen kokous- tai yhteydenottopyyntö, isännöitsijäntodistuspyyntö tai muu tiedustelu.
+
+Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja selaimeen:
+
+- **Lähetä**-linkki muodostaa esitäytetyn `mailto:`-viestin osoitteeseen `toimisto@avuxi.fi`.
+- Ilmoitukset-osiossa ja vikailmoituksessa on suora puhelinlinkki `040 7578 500` (`tel:+358407578500`) kiireellisiä tilanteita varten.
+- Lomakkeen lopussa on erillinen tietosuojahuomautus: viesti avautuu omaan sähköpostiohjelmaan, eikä tietoja tallenneta sivustolle.
 
 ## Saavutettavuus
 

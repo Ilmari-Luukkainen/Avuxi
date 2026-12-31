@@ -73,12 +73,19 @@ function PrivacyDialog({ onClose }) {
           </p>
           <p>
             Tämä sivusto on täysin evästevapaa: emme käytä evästeitä emmekä
-            seurantaa. Sivusto ei tallenna käyttäjätietoja palvelimelle.
+            seurantaa. Sivusto ei tallenna käyttäjätietoja palvelimelle eikä
+            selaimen tallennustilaan.
           </p>
           <p>
-            Yhteydenottolomake ei lähetä tietoja palvelimelle, vaan avaa oman
-            sähköpostiohjelmasi esitäytetyllä viestillä. Lähetät tiedot itse, ja
-            käsittelemme niitä vain yhteydenottoosi vastaamiseksi.
+            Tarjous- ja ilmoituslomakkeet eivät lähetä tietoja palvelimelle,
+            vaan avaavat oman sähköpostiohjelmasi esitäytetyllä viestillä.
+            Lähetät tiedot itse, ja käsittelemme niitä vain yhteydenottoosi tai
+            ilmoitukseesi vastaamiseksi.
+          </p>
+          <p>
+            Ilmoituksissa ei tule kirjoittaa tarpeettomia henkilötietoja tai
+            henkilöiden nimiä. Häiriöilmoituksessa kuvaile tilanne neutraalisti
+            ilman syytöksiä.
           </p>
           <p>
             Jos haluat tarkastaa, oikaista tai poistaa sinua koskevia tietoja,
