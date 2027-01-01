@@ -8,7 +8,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 - **Puhelin:** 040 7578 500
 - **Sähköposti:** toimisto@avuxi.fi
 - **Toiminta-alue:** Uusikaupunki ja Vakka-Suomi
-- **Julkaisu-osoite:** https://ilmari-luukkainen.github.io/Avuxi/
+- **Julkaisu-osoite:** https://avuxi.ilmari-luukkainen.workers.dev/
 
 ## Teknologiat
 
@@ -16,7 +16,7 @@ Yhden sivun verkkosivu isännöinti- ja taloushallintoalan yritykselle **Tili- j
 - Ei backendiä, tietokantaa, palvelinriippuvuuksia eikä `.env`-tiedostoja
 - Ei evästeitä, analytiikkaa, kolmannen osapuolen skriptejä, ulkoisia CDN-fontteja tai muita ulkoisia latauksia
 - Tyylit omassa CSS-tiedostossa (`src/index.css`), järjestelmän fontit
-- Julkaisu GitHub Pagesiin `gh-pages`-haarasta (Deploy from a branch); workflow päivittää haaran automaattisesti
+- Julkaisu Cloudflare Pagesilla juuripolusta `/` (`wrangler.jsonc`: `assets.directory: "./dist"`)
 
 ## Sivun rakenne
 
@@ -97,8 +97,8 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 - `index.html`: `lang="fi"`, kuvaava otsikko ja meta description, canonical, Open Graph -perustiedot sekä JSON-LD (`AccountingService` ja `FAQPage`).
 - JSON-LD:n UKK-sisältö vastaa `src/components/Faq.jsx`-komponentin sisältöä.
 - `public/robots.txt`, `public/sitemap.xml`, `public/favicon.svg` ja `public/.nojekyll` kopioituvat sellaisenaan tuotantokäännökseen.
-- Kuvatiedostot voi laittaa kansioon `public/images/`. Ne kopioituvat sellaisenaan julkaisuun ja löytyvät osoitteesta `/Avuxi/images/<tiedostonimi>`. React-komponentissa kuvan voi viitata esimerkiksi `src={`${import.meta.env.BASE_URL}images/kuva.jpg`}`.
-- Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml) viittaavat osoitteeseen `https://ilmari-luukkainen.github.io/Avuxi/`.
+- Kuvatiedostot voi laittaa kansioon `public/images/`. Ne kopioituvat sellaisenaan julkaisuun ja löytyvät osoitteesta `/images/<tiedostonimi>`. React-komponentissa kuvan voi viitata esimerkiksi `src={`${import.meta.env.BASE_URL}images/kuva.jpg`}`.
+- Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml) viittaavat osoitteeseen `https://avuxi.ilmari-luukkainen.workers.dev/`.
 
 ## Projektin rakenne
 
@@ -117,7 +117,8 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 │   └── components/                # Sivun osiot ja modaalit
 ├── package.json
 ├── package-lock.json
-└── vite.config.js                 # base: '/Avuxi/'
+├── vite.config.js                 # base: '/'
+└── wrangler.jsonc                 # Cloudflare staattinen julkaisu (./dist)
 ```
 
 ## Paikallinen kehitys
@@ -129,9 +130,9 @@ npm ci
 npm run dev
 ```
 
-Avaa selaimessa: **http://localhost:5173/Avuxi/**
+Avaa selaimessa: **http://localhost:5173/**
 
-Huom. polku sisältää `/Avuxi/`-etuliitteen, koska `vite.config.js`-tiedostossa on `base: '/Avuxi/'` GitHub Pages -julkaisua varten.
+Sivusto julkaistaan juuripolusta `/`, joten `vite.config.js`-tiedostossa on `base: '/'`.
 
 ## Tuotantokäännös ja esikatselu
 
@@ -141,12 +142,18 @@ npm run preview
 ```
 
 - `npm run build` kokoaa sivuston `dist/`-kansioon.
-- `npm run preview` tarjoilee käännöksen paikallisesti osoitteessa **http://localhost:4173/Avuxi/**.
+- `npm run preview` tarjoilee käännöksen paikallisesti osoitteessa **http://localhost:4173/**.
 - `dist/` ja `node_modules/` on lisätty `.gitignore`-tiedostoon, eikä niitä committoida.
 
-## GitHub Pages -julkaisu
+## Cloudflare Pages -julkaisu
 
-Julkaisu tapahtuu GitHub Pagesin **Deploy from a branch** -tilassa `gh-pages`-haarasta:
+Sivusto julkaistaan Cloudflare Workers & Pages -ympäristössä juuripolusta `/`. Paikallinen julkaisuasetus on `wrangler.jsonc` (`assets.directory: "./dist"`, `not_found_handling: "single-page-application"`), ja julkaisu-osoite on **https://avuxi.ilmari-luukkainen.workers.dev/**. Kun oma verkkotunnus `avuxi.fi` on kytketty ja Production-kytkin on päällä Domains-välilehdellä, päivitä osoitteet alla olevan listan mukaisesti.
+
+## GitHub Pages -julkaisu (vanha, ei yhteensopiva juuripolun kanssa)
+
+Alla oleva workflow olettaa `base: '/Avuxi/'`-alipolun. Koska nykyinen käännös käyttää `base: '/'`, GitHub Pagesin automaattijulkaisu ei lataa resursseja oikein `https://ilmari-luukkainen.github.io/Avuxi/`-osoitteesta eikä sitä tule pitää päällä.
+
+Julkaisu tapahtui aiemmin GitHub Pagesin **Deploy from a branch** -tilassa `gh-pages`-haarasta:
 
 - `main`-haara sisältää lähdekoodin.
 - `.github/workflows/deploy.yml` (workflow **Publish to gh-pages**) rakentaa sivuston jokaisella `main`-haaran pushilla ja pushaa valmiin `dist/`-kansion `gh-pages`-haaran juureen. `main` pysyy puhtaana eikä `dist/`-kansiota committoida sinne.
@@ -181,7 +188,7 @@ Komento rakentaa sivuston ja pushaa `dist/`-kansion `gh-pages`-haaraan. Force-pu
 
 - **Actions → Publish to gh-pages** onnistuu jokaisella `main`-pushilla.
 - **Actions → pages build and deployment** onnistuu ja julkaisee `gh-pages`-haaran.
-- Julkaistu sivu: **https://ilmari-luukkainen.github.io/Avuxi/**
+- Julkaistu sivu (Cloudflare Pages): **https://avuxi.ilmari-luukkainen.workers.dev/**
 
 Jos sivusto joskus siirretään omaan verkkotunnukseen tai eri repositorioon, päivitä samalla kertaa:
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ilmari-luukkainen.github.io/Avuxi/sitemap.xml
+Sitemap: https://avuxi.ilmari-luukkainen.workers.dev/sitemap.xml

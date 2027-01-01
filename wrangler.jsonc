@@ -1,0 +1,9 @@
+{
+  // Staattinen julkaisu Cloudflare Workers & Pages -ympäristössä (ei backendia).
+  "name": "avuxi",
+  "compatibility_date": "2027-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
