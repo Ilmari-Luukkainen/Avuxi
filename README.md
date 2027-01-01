@@ -42,15 +42,17 @@ Sivun osioiden järjestys on: yläpalkki, hero, tietoa meistä, palvelut, ilmoit
 
 ## Evästeettömyys ja tietosuoja
 
-Sivusto on **täysin evästevapaa**:
+Sivuston oma koodi on **evästevapaa**:
 
-- ei evästeitä (`document.cookie`), ei `localStorage`- eikä `sessionStorage`-tallennusta
+- ei seuranta-, mainos- tai analytiikkaevästeitä (`document.cookie`), ei `localStorage`-, `sessionStorage`- eikä IndexedDB-tallennusta
 - ei analytiikkaa, seurantaa eikä mainosverkostoja
-- ei ulkoisia CDN- tai fonttipalveluita; kaikki tiedostot tarjoillaan omasta `gh-pages`-haaraan viedystä käännöksestä
-- ei palvelinlähetystä eikä tietojen tallennusta palvelimelle
-- ei evästebanneria, koska evästeitä ei käytetä
+- ei ulkoisia CDN- tai fonttipalveluita; kaikki tiedostot tarjoillaan samalta verkkotunnukselta
+- lomakkeet eivät lähetä tietoja backendille, vaan avaavat käyttäjän oman sähköpostiohjelman esitäytetyllä viestillä
+- ei evästebanneria, koska sivusto ei aseta evästeitä
 
-Sivun footerissa on **Tietosuoja**-painike, joka avaa tietosuojaselosteen modaali-ikkunaan. Seloste ei ole näkyvillä sivulla muuten.
+Sivuston toimittaa Cloudflare (Workers & Pages), joka voi tuottaa teknisiä reunalaskennan loki- ja mittaritietoja palvelun toiminnan ja tietoturvan varmistamiseksi ilman mainos- tai analytiikkaevästeitä.
+
+Sivun footerissa on **Tietosuoja**-painike, joka avaa GDPR-mukaisen tietosuojaselosteen (rekisterinpitäjä, oikeusperusteet, säilytysajat ja rekisteröidyn oikeudet) modaali-ikkunaan. Seloste ei ole näkyvillä sivulla muuten.
 
 ## Tarjouslomakkeet (`mailto:`)
 
@@ -96,7 +98,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 
 - `index.html`: `lang="fi"`, kuvaava otsikko ja meta description, canonical, Open Graph -perustiedot sekä JSON-LD (`AccountingService` ja `FAQPage`).
 - JSON-LD:n UKK-sisältö vastaa `src/components/Faq.jsx`-komponentin sisältöä.
-- `public/robots.txt`, `public/sitemap.xml`, `public/favicon.svg` ja `public/.nojekyll` kopioituvat sellaisenaan tuotantokäännökseen.
+- `public/robots.txt`, `public/sitemap.xml` ja `public/favicon.svg` kopioituvat sellaisenaan tuotantokäännökseen.
 - Kuvatiedostot voi laittaa kansioon `public/images/`. Ne kopioituvat sellaisenaan julkaisuun ja löytyvät osoitteesta `/images/<tiedostonimi>`. React-komponentissa kuvan voi viitata esimerkiksi `src={`${import.meta.env.BASE_URL}images/kuva.jpg`}`.
 - Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml) viittaavat osoitteeseen `https://avuxi.ilmari-luukkainen.workers.dev/`.
 
@@ -104,12 +106,9 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 
 ```text
 .
-├── .github/workflows/deploy.yml   # Build + push gh-pages-haaraan
 ├── index.html                     # HTML-pohja, meta-tiedot ja JSON-LD
-├── public/                        # robots.txt, sitemap.xml, favicon.svg, .nojekyll
+├── public/                        # robots.txt, sitemap.xml, favicon.svg
 │   └── images/                    # Valmis kansio sivuston kuville
-├── scripts/
-│   └── publish-gh-pages.mjs       # Manuaalinen npm run deploy -julkaisu
 ├── src/
 │   ├── App.jsx                    # Sivun rakenne ja modaalien tila
 │   ├── main.jsx                   # React-käynnistys
@@ -123,7 +122,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 
 ## Paikallinen kehitys
 
-Vaatimukset: Node.js 20.19+ tai 22.12+ (suositus: Node 22, jota myös julkaisu-workflow käyttää) ja npm.
+Vaatimukset: Node.js 20.19+ tai 22.12+ (suositus: Node 22) ja npm.
 
 ```bash
 npm ci
@@ -145,55 +144,14 @@ npm run preview
 - `npm run preview` tarjoilee käännöksen paikallisesti osoitteessa **http://localhost:4173/**.
 - `dist/` ja `node_modules/` on lisätty `.gitignore`-tiedostoon, eikä niitä committoida.
 
-## Cloudflare Pages -julkaisu
+## Cloudflare-julkaisu
 
-Sivusto julkaistaan Cloudflare Workers & Pages -ympäristössä juuripolusta `/`. Paikallinen julkaisuasetus on `wrangler.jsonc` (`assets.directory: "./dist"`, `not_found_handling: "single-page-application"`), ja julkaisu-osoite on **https://avuxi.ilmari-luukkainen.workers.dev/**. Kun oma verkkotunnus `avuxi.fi` on kytketty ja Production-kytkin on päällä Domains-välilehdellä, päivitä osoitteet alla olevan listan mukaisesti.
+Sivusto julkaistaan Cloudflare-alustalla juuripolusta `/` osoitteeseen **https://avuxi.ilmari-luukkainen.workers.dev/**. Tiedosto `wrangler.jsonc` määrittää staattisten resurssien lähteeksi `dist/`-kansion ja SPA-varakäsittelyn.
 
-## GitHub Pages -julkaisu (vanha, ei yhteensopiva juuripolun kanssa)
+Cloudflaren build-asetukset:
 
-Alla oleva workflow olettaa `base: '/Avuxi/'`-alipolun. Koska nykyinen käännös käyttää `base: '/'`, GitHub Pagesin automaattijulkaisu ei lataa resursseja oikein `https://ilmari-luukkainen.github.io/Avuxi/`-osoitteesta eikä sitä tule pitää päällä.
+- **Root directory:** projektin juuri
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
 
-Julkaisu tapahtui aiemmin GitHub Pagesin **Deploy from a branch** -tilassa `gh-pages`-haarasta:
-
-- `main`-haara sisältää lähdekoodin.
-- `.github/workflows/deploy.yml` (workflow **Publish to gh-pages**) rakentaa sivuston jokaisella `main`-haaran pushilla ja pushaa valmiin `dist/`-kansion `gh-pages`-haaran juureen. `main` pysyy puhtaana eikä `dist/`-kansiota committoida sinne.
-- GitHub Pages julkaisee `gh-pages`-haaran juuren sellaisenaan. `.nojekyll`-tiedosto varmistaa, ettei Jekyll käsittele tiedostoja.
-
-Workflow:
-
-1. asentaa riippuvuudet komennolla `npm ci` (siksi `package-lock.json` on pidettävä mukana commitsa),
-2. rakentaa sivuston komennolla `npm run build`,
-3. committoi `dist/`-kansion sisällön ja force-pushaa sen `gh-pages`-haaraan.
-
-### Ensimmäinen käyttöönotto
-
-1. Pushaa `main`-haara (tai aja Actions-välilehdeltä **Publish to gh-pages → Run workflow**). Workflow luo `gh-pages`-haaran.
-   Voit vaihtoehtoisesti ajaa paikallisesti `npm run deploy`, joka tekee buildin ja pushaa `gh-pages`-haaran.
-2. GitHubissa: **Settings → Pages → Build and deployment**
-   - **Source:** Deploy from a branch
-   - **Branch:** `gh-pages`
-   - **Folder:** `/ (root)`
-   - Tallenna **Save**.
-3. Tarkista **Actions**-välilehdeltä, että **Publish to gh-pages** onnistuu ja että **pages build and deployment** julkaisee `gh-pages`-haaran.
-
-### Manuaalinen julkaisu
-
-```bash
-npm run deploy
-```
-
-Komento rakentaa sivuston ja pushaa `dist/`-kansion `gh-pages`-haaraan. Force-push korvaa haaran sisällön, joten haaraan ei pidä tehdä käsin muutoksia. Vaatii, että `origin`-remote ja git-tunnistautuminen ovat kunnossa.
-
-### Julkaisun tarkistus
-
-- **Actions → Publish to gh-pages** onnistuu jokaisella `main`-pushilla.
-- **Actions → pages build and deployment** onnistuu ja julkaisee `gh-pages`-haaran.
-- Julkaistu sivu (Cloudflare Pages): **https://avuxi.ilmari-luukkainen.workers.dev/**
-
-Jos sivusto joskus siirretään omaan verkkotunnukseen tai eri repositorioon, päivitä samalla kertaa:
-
-- `vite.config.js` (`base`)
-- `index.html` (canonical, Open Graph -osoitteet, JSON-LD)
-- `public/robots.txt` (Sitemap-osoite)
-- `public/sitemap.xml` (`<loc>`)
-- tämä README
+Paikallisesti tuotantokäännöksen voi tarkistaa komennoilla `npm run build` ja `npm run preview`. Julkaisu hoidetaan Cloudflare-asetusten kautta; projektissa ei ole erillistä deploy-skriptiä.

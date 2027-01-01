@@ -1442,6 +1442,17 @@ h2 {
   font-size: clamp(1.4rem, 2.4vw, 1.8rem);
 }
 
+.privacy-content h3 {
+  margin: 1.35rem 0 0.45rem;
+  color: var(--color-primary-dark);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.privacy-updated {
+  font-size: 0.85rem;
+}
+
 .privacy-content p {
   margin: 0 0 0.85rem;
   color: var(--color-muted);

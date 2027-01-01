@@ -66,33 +66,79 @@ function PrivacyDialog({ onClose }) {
         <div className="privacy-content">
           <p className="eyebrow">Tietosuoja</p>
           <h2 id="tietosuoja-title">Tietosuojaseloste</h2>
+          <p className="privacy-updated">Viimeksi päivitetty 1.1.2027</p>
 
+          <h3>Rekisterinpitäjä ja yhteystiedot</h3>
           <p>
-            Tili- ja Kiinteistö Avuxi Oy (Y-tunnus 2629219-5) vastaa tällä
-            sivustolla tehtyjen yhteydenottojen tietosuojasta.
+            Rekisterinpitäjä on Tili- ja Kiinteistö Avuxi Oy (Y-tunnus
+            2629219-5), Rauhankatu 2 LH 1, 23500 Uusikaupunki. Puhelin{' '}
+            <a href="tel:+358407578500">040 7578 500</a>, sähköposti{' '}
+            <a href="mailto:toimisto@avuxi.fi">toimisto@avuxi.fi</a>.
+            Yhteyshenkilö ja toimitusjohtaja on Jaana Luomaniemi.
           </p>
           <p>
-            Tämä sivusto on täysin evästevapaa: emme käytä evästeitä emmekä
-            seurantaa. Sivusto ei tallenna käyttäjätietoja palvelimelle eikä
-            selaimen tallennustilaan.
+            Toimialueemme on Uusikaupunki, Laitila, Uudenkaupungin lähialueet ja
+            koko Vakka-Suomi. Tarjoamme taloyhtiöiden isännöintiä ja yritysten
+            kirjanpitopalveluja näillä alueilla.
+          </p>
+
+          <h3>Käsiteltävät tiedot ja oikeusperuste (GDPR 6 art.)</h3>
+          <p>
+            Käsittelemme tietoja, jotka lähetät meille sähköpostitse tai
+            puhelimitse: yhteydenottoja, tarjouspyyntöjä sekä isännöinnin
+            ilmoituksia. Käsittelyn oikeusperuste on oikeutettu etu (GDPR 6
+            art. 1 kohdan f alakohta) yhteydenottoon vastaamiseksi sekä
+            sopimuksen valmistelu tai täyttäminen (6 art. 1 kohdan b alakohta),
+            kun asia koskee palvelun tarjoamista.
           </p>
           <p>
-            Tarjous- ja ilmoituslomakkeet eivät lähetä tietoja palvelimelle,
-            vaan avaavat oman sähköpostiohjelmasi esitäytetyllä viestillä.
-            Lähetät tiedot itse, ja käsittelemme niitä vain yhteydenottoosi tai
-            ilmoitukseesi vastaamiseksi.
+            Sivuston lomakkeet eivät lähetä tietoja palvelimelle, vaan
+            muodostavat esitäytetyn sähköpostiviestin osoitteeseen{' '}
+            <a href="mailto:toimisto@avuxi.fi">toimisto@avuxi.fi</a>. Lähetät
+            viestin itse omasta sähköpostiohjelmastasi, ja käsittelemme sitä
+            vain yhteydenottoosi tai ilmoitukseesi vastaamiseksi.
           </p>
           <p>
-            Ilmoituksissa ei tule kirjoittaa tarpeettomia henkilötietoja tai
-            henkilöiden nimiä. Häiriöilmoituksessa kuvaile tilanne neutraalisti
-            ilman syytöksiä.
+            Ilmoituksiin ei tule kirjoittaa tarpeettomia henkilötietoja eikä
+            muiden henkilöiden nimiä. Häiriöilmoitus laaditaan neutraalisti
+            ilman henkilöiden nimiä tai syytöksiä.
+          </p>
+
+          <h3>Evästeet, selaintallennus ja tekninen jakelu</h3>
+          <p>
+            Sivusto on evästevapaa: sivuston oma koodi ei aseta seuranta-,
+            mainos- tai analytiikkaevästeitä eikä tallenna tietoja selaimen
+            Local storage- tai Session storage -tilaan. Tämän vuoksi sivustolla
+            ei ole evästebanneria.
           </p>
           <p>
-            Jos haluat tarkastaa, oikaista tai poistaa sinua koskevia tietoja,
-            ota yhteyttä sähköpostitse osoitteeseen{' '}
+            Sivuston toimittaa Cloudflare (Workers &amp; Pages). Cloudflare
+            tuottaa teknisiä reunalaskennan loki- ja mittaritietoja palvelun
+            toiminnan ja tietoturvan varmistamiseksi. Nämä tekniset tiedot eivät
+            ole sivuston asettamia evästeitä, eikä niitä käytetä mainontaan tai
+            käyttäjän seurantaan.
+          </p>
+
+          <h3>Säilytysajat</h3>
+          <p>
+            Yhteydenottoihin liittyviä viestejä säilytetään vain niin kauan kuin
+            asian hoitaminen ja lakisääteiset velvoitteet edellyttävät, minkä
+            jälkeen ne poistetaan. Taloyhtiöiden isännöinti- ja yritysten
+            kirjanpitoaineistoihin sovelletaan erillistä lainsäädäntöä ja sen
+            mukaisia säilytysaikoja; näitä aineistoja käsitellään erillään
+            verkkosivun yhteydenotoista.
+          </p>
+
+          <h3>Rekisteröidyn oikeudet</h3>
+          <p>
+            Sinulla on oikeus tarkastaa, oikaista, rajoittaa ja poistaa sinua
+            koskevia tietoja sekä vastustaa oikeutettuun etuun perustuvaa
+            käsittelyä. Ota yhteyttä sähköpostitse osoitteeseen{' '}
             <a href="mailto:toimisto@avuxi.fi">toimisto@avuxi.fi</a> tai
             puhelimitse numeroon{' '}
-            <a href="tel:+358407578500">040 7578 500</a>.
+            <a href="tel:+358407578500">040 7578 500</a>. Jos katsot, että
+            tietojasi käsitellään virheellisesti, voit tehdä valituksen
+            Tietosuojavaltuutetun toimistolle.
           </p>
         </div>
       </div>
