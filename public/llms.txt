@@ -1,0 +1,36 @@
+# Tili- ja Kiinteistö Avuxi Oy
+
+> Tili- ja Kiinteistö Avuxi Oy (Y-tunnus 2629219-5, perustettu 2014) on isännöintialan perheyritys, joka tarjoaa taloyhtiöiden isännöintiä, teknistä isännöintiä, taloushallintoa ja yritysten kirjanpitopalveluja Uudessakaupungissa, Laitilassa, Uudenkaupungin lähialueilla ja koko Vakka-Suomessa. Toimitusjohtaja Jaana Luomaniemi.
+
+## Palvelut
+
+- Taloyhtiöiden isännöinti ja taloushallinto (hoidetaan itse)
+- Tekninen isännöinti laajan yhteistyöverkoston avulla ilman ylimääräistä varallaolomaksua
+- Yritysten kirjanpitopalvelut myös taloyhtiöiden ulkopuolisille yrityksille
+- Maksuton tarjouspyyntö isännöinnistä tai kirjanpidosta
+
+## Toimialue
+
+- Uusikaupunki (toimipaikka)
+- Laitila
+- Uudenkaupungin lähialueet
+- Vakka-Suomi
+
+## Yhteystiedot
+
+- Toimitusjohtaja / yhteyshenkilö: Jaana Luomaniemi
+- Osoite: Rauhankatu 2 LH 1, 23500 Uusikaupunki
+- Puhelin: 040 7578 500
+- Sähköposti: toimisto@avuxi.fi
+
+## Tekninen huomio
+
+- Sivuston oma koodi on evästeetön: se ei aseta seuranta-, mainos- tai analytiikkaevästeitä, ei käytä selaimen Local storage-, Session storage- tai IndexedDB-tallennustilaa eikä lataa ulkoisia seurantaskriptejä.
+- Sivuston toimittaa Cloudflare (Workers & Pages), joka tuottaa teknisiä reunalaskennan loki- ja mittaritietoja palvelun toiminnan ja tietoturvan varmistamiseksi ilman mainos- tai analytiikkaevästeitä.
+- Kaikki lomakkeet avaavat käyttäjän omassa sähköpostiohjelmassa esitäytetyn viestin osoitteeseen toimisto@avuxi.fi; lomakedata ei kulje palvelimen kautta eikä tallennu selaimeen.
+
+## Linkit
+
+- [Tili- ja Kiinteistö Avuxi Oy](https://avuxi.ilmari-luukkainen.workers.dev/)
+- [Sivukartta](https://avuxi.ilmari-luukkainen.workers.dev/sitemap.xml)
+- [LLMS-tiedosto](https://avuxi.ilmari-luukkainen.workers.dev/llms.txt)
