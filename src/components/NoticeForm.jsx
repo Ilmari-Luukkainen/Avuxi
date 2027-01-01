@@ -175,6 +175,53 @@ const NOTICE_FORMS = {
       },
     ],
   },
+  mittarilukema: {
+    title: 'Vesi- ja sähkömittarilukemat',
+    subject: 'Vesi- ja sähkömittarilukemat',
+    fields: [
+      {
+        name: 'company',
+        label: 'Taloyhtiö',
+        type: 'text',
+        autoComplete: 'organization',
+        required: true,
+      },
+      {
+        name: 'apartment',
+        label: 'Huoneisto',
+        type: 'text',
+        required: true,
+      },
+      {
+        name: 'waterReading',
+        label: 'Vesimittarin lukema',
+        type: 'text',
+        placeholder: 'Esim. 1234,5 m³',
+        optional: true,
+        hint: 'Voit ilmoittaa vain toisen lukeman tai molemmat.',
+      },
+      {
+        name: 'electricityReading',
+        label: 'Sähkömittarin lukema',
+        type: 'text',
+        placeholder: 'Esim. 45678 kWh',
+        optional: true,
+      },
+      {
+        name: 'readingDate',
+        label: 'Lukeman päivämäärä',
+        type: 'date',
+        optional: true,
+      },
+      {
+        name: 'message',
+        label: 'Huomiot / lisätiedot',
+        type: 'textarea',
+        rows: 2,
+        optional: true,
+      },
+    ],
+  },
   hallitus: {
     title: 'Hallituksen / osakkaan ilmoitus tai tiedustelu',
     subject: 'Hallituksen / osakkaan ilmoitus tai tiedustelu',
@@ -257,6 +304,12 @@ function NoticeForm({ type, onBack }) {
 
   const handleChange = (event) => {
     const { name, value } = event.target
+    if (name === 'waterReading' || name === 'electricityReading') {
+      for (const fieldName of ['waterReading', 'electricityReading']) {
+        const input = formRef.current?.elements.namedItem(fieldName)
+        if (input instanceof HTMLInputElement) input.setCustomValidity('')
+      }
+    }
     setForm((prev) => ({ ...prev, [name]: value }))
     if (sent) setSent(false)
   }
@@ -264,6 +317,30 @@ function NoticeForm({ type, onBack }) {
   const validateForm = () => {
     const formElement = formRef.current
     if (!formElement) return true
+
+    if (type === 'mittarilukema') {
+      const water = formElement.elements.namedItem('waterReading')
+      const electricity = formElement.elements.namedItem('electricityReading')
+      const target =
+        water instanceof HTMLInputElement ? water : electricity
+      if (target instanceof HTMLInputElement) {
+        const other = target === water ? electricity : water
+        const hasWater =
+          water instanceof HTMLInputElement && Boolean(water.value.trim())
+        const hasElectricity =
+          electricity instanceof HTMLInputElement &&
+          Boolean(electricity.value.trim())
+        target.setCustomValidity(
+          hasWater || hasElectricity
+            ? ''
+            : 'Täytä vähintään vesi- tai sähkömittarin lukema.',
+        )
+        if (other instanceof HTMLInputElement) {
+          other.setCustomValidity('')
+        }
+      }
+    }
+
     return formElement.reportValidity()
   }
 

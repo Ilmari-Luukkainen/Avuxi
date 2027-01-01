@@ -68,13 +68,14 @@ Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, joll
 
 ## Ilmoitukset (`mailto:`)
 
-**Ilmoitukset**-osio näyttää oletuksena vain esittelyn ja **Tee ilmoitus** -painikkeen. Painike avaa valintanäkymän, jossa ilmoitustyypit ovat piilossa, kunnes käyttäjä avaa sen. Ankkurilinkki `#ilmoitukset` on myös yläpalkissa ja mobiilivalikossa. Ilmoitustyyppejä on viisi:
+**Ilmoitukset**-osio näyttää oletuksena vain esittelyn ja **Tee ilmoitus** -painikkeen. Painike avaa valintanäkymän, jossa ilmoitustyypit ovat piilossa, kunnes käyttäjä avaa sen. Ankkurilinkki `#ilmoitukset` on myös yläpalkissa ja mobiilivalikossa. Ilmoitustyyppejä on kuusi:
 
 1. **Muuttoilmoitus** – taloyhtiö, huoneistonumero, muuttopäivä, uudet ja poistuvat asukkaat sekä saunavuoro- ja pysäköintitoiveet.
 2. **Vikailmoitus** – taloyhtiö, sijainti/huoneisto, kuvaus, kiireellisyys ja huolto- tai päivystyshuomiot. Kiireellisissä tilanteissa näytetään ohje soittaa numeroon 040 7578 500 tai hätänumeroon 112.
 3. **Häiriöilmoitus** – taloyhtiö, ajankohta ja lyhyt kuvaus ilman henkilöiden nimiä tai syytöksiä.
 4. **Osakasmuutostyöilmoitus** – taloyhtiö, huoneisto, työn tyyppi ja arvioitu aikataulu.
-5. **Hallituksen / osakkaan ilmoitus tai tiedustelu** – esimerkiksi hallituksen kokous- tai yhteydenottopyyntö, isännöitsijäntodistuspyyntö tai muu tiedustelu.
+5. **Vesi- ja sähkömittarilukemat** – taloyhtiö, huoneisto, vesimittarin lukema, sähkömittarin lukema, lukeman päivämäärä ja huomiot. Sekä vesi- että sähkölukema ovat valinnaisia, mutta vähintään toinen on täytettävä; tyhjää kenttää ei sisällytetä sähköpostiin.
+6. **Hallituksen / osakkaan ilmoitus tai tiedustelu** – esimerkiksi hallituksen kokous- tai yhteydenottopyyntö, isännöitsijäntodistuspyyntö tai muu tiedustelu.
 
 Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja selaimeen:
 

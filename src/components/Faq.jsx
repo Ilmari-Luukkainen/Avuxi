@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   {
     question: 'Miten teen ilmoituksen isännöitsijälle?',
     answer:
-      'Valitse Ilmoitukset-osiossa sopiva ilmoitustyyppi (muutto-, vika-, häiriö-, osakasmuutostyöilmoitus tai hallituksen/osakkaan ilmoitus) ja täytä lomake. Viesti avautuu oman sähköpostiohjelmasi esitäytettynä osoitteeseen toimisto@avuxi.fi, eikä tietoja tallenneta palvelimelle. Kiireellisissä asioissa soita numeroon 040 7578 500.',
+      'Valitse Ilmoitukset-osiossa sopiva ilmoitustyyppi (muutto-, vika-, häiriö-, osakasmuutostyö- tai mittarilukemailmoitus taikka hallituksen/osakkaan ilmoitus) ja täytä lomake. Viesti avautuu oman sähköpostiohjelmasi esitäytettynä osoitteeseen toimisto@avuxi.fi, eikä tietoja tallenneta palvelimelle. Kiireellisissä asioissa soita numeroon 040 7578 500.',
   },
   {
     question: 'Miten saan yhteyden Avuxiin?',

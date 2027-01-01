@@ -24,6 +24,12 @@ const NOTICE_TYPES = [
       'Ilmoita huoneistossa tehtävästä muutostyöstä ja sen arvioidusta aikataulusta.',
   },
   {
+    id: 'mittarilukema',
+    title: 'Vesi- ja sähkömittarilukemat',
+    description:
+      'Ilmoita vesimittarin ja/tai sähkömittarin lukema. Kumpi tahansa riittää, molempia ei tarvitse täyttää.',
+  },
+  {
     id: 'hallitus',
     title: 'Hallituksen / osakkaan ilmoitus tai tiedustelu',
     description:
@@ -49,9 +55,10 @@ function Notices({ onOpenNotice }) {
             <p>
               Tarvitsetko toimenpiteitä isännöitsijältä tai haluatko ilmoittaa
               taloyhtiötäsi koskevasta asiasta? Voit tehdä esimerkiksi
-              muutto-, vika-, häiriö- tai osakasmuutostyöilmoituksen sekä
-              hallituksen tai osakkaan ilmoituksen tai tiedustelun vaikkapa
-              hallituksen kokouksesta tai isännöitsijäntodistuksesta. Paina{' '}
+              muutto-, vika-, häiriö- tai osakasmuutostyöilmoituksen, ilmoittaa
+              vesi- ja/tai sähkömittarilukemat sekä lähettää hallituksen tai
+              osakkaan ilmoituksen tai tiedustelun vaikkapa hallituksen
+              kokouksesta tai isännöitsijäntodistuksesta. Paina{' '}
               <strong>Tee ilmoitus</strong>, valitse ilmoitustyyppi ja täytä
               lomake. Viestistäsi muodostuu esitäytetty sähköposti, jonka
               lähetät omasta sähköpostiohjelmastasi.
