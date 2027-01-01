@@ -27,7 +27,7 @@ function QuoteFormDialog({ onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow
       if (dialog.open && typeof dialog.close === 'function') {
-        dialog.close({ preventScroll: true })
+        dialog.close()
       } else {
         dialog.removeAttribute('open')
       }

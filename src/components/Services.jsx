@@ -44,7 +44,7 @@ function Services() {
       <div className="container">
         <div className="services-header">
           <p className="eyebrow">Palvelut</p>
-          <h2 id="palvelut-title">Palvelut taloyhtiöllesi</h2>
+          <h2 id="palvelut-title">Palvelut taloyhtiöille ja yrityksille</h2>
         </div>
 
         <div className="services-grid">

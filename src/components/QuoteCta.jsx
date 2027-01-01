@@ -6,11 +6,10 @@ function QuoteCta({ onOpenQuoteForm }) {
           <p className="eyebrow">Maksuton tarjouspyyntö</p>
           <h2 id="tarjous-title">Pyydä tarjous</h2>
           <p className="quote-text">
-            Hinnoittelumme on selkeää ja läpinäkyvää. Palvelumme sisältö
-            esitellään taloyhtiölle yksiselitteisesti. Jos kiinnostuit
-            isännöintipalveluistamme, ota yhteyttä taloyhtiösi hallitukseen ja
-            pyytäkää edullinen tarjous. Se ei sido mihinkään tai aiheuta
-            taloyhtiölle kuluja.
+            Pyydä tarjous taloyhtiön isännöinnistä tai yrityksen
+            kirjanpitopalveluista Uudessakaupungissa, Laitilassa ja
+            Vakka-Suomessa. Hinnoittelu ja palvelun sisältö esitellään
+            selkeästi. Tarjous ei sido eikä aiheuta kuluja.
           </p>
           <div className="quote-actions">
             <button

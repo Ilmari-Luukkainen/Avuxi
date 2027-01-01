@@ -9,11 +9,16 @@ function About() {
 
         <div className="about-body">
           <p className="lead">
-            Tili- ja Kiinteistö Avuxi Oy on vuonna 2014 perustettu laadukas ja
-            kasvava isännöintialan perheyritys Vakka-Suomen alueella. Tarjoamme
-            laadukasta ja ammattitaitoista isännöintiä sekä taloushallinnon
-            palveluja. Toimintamme kulmakiviä ovat asukasystävällisyys,
-            joustavuus ja luotettavuus.
+            Tili- ja Kiinteistö Avuxi Oy on vuonna 2014 perustettu
+            isännöintialan perheyritys. Toimistomme sijaitsee Uudessakaupungissa
+            osoitteessa Rauhankatu 2 LH 1. Tarjoamme taloyhtiöille isännöintiä
+            ja taloushallintoa sekä yrityksille kirjanpitopalveluja
+            Uudessakaupungissa, Laitilassa, Uudenkaupungin lähialueilla ja koko
+            Vakka-Suomessa.
+          </p>
+          <p>
+            Toimintamme kulmakiviä ovat asukasystävällisyys, joustavuus ja
+            luotettavuus.
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@ const FAQ_ITEMS = [
   {
     question: 'Missä Avuxi toimii?',
     answer:
-      'Avuxi toimii Uudessakaupungissa ja Vakka-Suomen alueella. Toimistomme sijaitsee Uudessakaupungissa osoitteessa Rauhankatu 2 LH 1.',
+      'Tili- ja Kiinteistö Avuxi Oy toimii Uudessakaupungissa, Laitilassa, Uudenkaupungin lähialueilla ja koko Vakka-Suomessa. Toimistomme sijaitsee Uudessakaupungissa osoitteessa Rauhankatu 2 LH 1. Palvelemme alueella taloyhtiöitä isännöinnissä ja yrityksiä kirjanpidossa.',
   },
   {
     question: 'Mitä isännöinti ja taloushallinto pitävät sisällään?',
