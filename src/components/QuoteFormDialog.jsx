@@ -77,6 +77,13 @@ function QuoteFormDialog({ onClose }) {
     onClose()
   }
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      onClose()
+    }
+  }
+
   const handleBackdropClick = (event) => {
     if (event.target === event.currentTarget) onClose()
   }
@@ -87,6 +94,7 @@ function QuoteFormDialog({ onClose }) {
       className="quote-dialog"
       aria-labelledby="tarjouslomake-title"
       onCancel={handleCancel}
+      onKeyDown={handleKeyDown}
       onClick={handleBackdropClick}
     >
       <div className="quote-dialog-panel">

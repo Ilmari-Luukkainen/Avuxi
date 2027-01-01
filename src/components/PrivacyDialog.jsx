@@ -39,6 +39,13 @@ function PrivacyDialog({ onClose }) {
     onClose()
   }
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      onClose()
+    }
+  }
+
   const handleBackdropClick = (event) => {
     if (event.target === event.currentTarget) onClose()
   }
@@ -49,6 +56,7 @@ function PrivacyDialog({ onClose }) {
       className="privacy-dialog"
       aria-labelledby="tietosuoja-title"
       onCancel={handleCancel}
+      onKeyDown={handleKeyDown}
       onClick={handleBackdropClick}
     >
       <div className="privacy-dialog-panel">

@@ -98,9 +98,9 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 
 - `index.html`: `lang="fi"`, kuvaava otsikko ja meta description, canonical, Open Graph -perustiedot sekä JSON-LD (`AccountingService` ja `FAQPage`).
 - JSON-LD:n UKK-sisältö vastaa `src/components/Faq.jsx`-komponentin sisältöä.
-- `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` (tekoälyagenttien ja GEO:n löydettävyys) ja `public/favicon.svg` kopioituvat sellaisenaan tuotantokäännökseen.
+- `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`, `public/.well-known/ard.json` (yrityksen tiedot, palvelut, alue, yhteystiedot ja tietosuojakäytäntö tekoälyagenttien löydettäväksi) sekä `public/favicon.svg` kopioituvat sellaisenaan tuotantokäännökseen.
 - Kuvatiedostot voi laittaa kansioon `public/images/`. Ne kopioituvat sellaisenaan julkaisuun ja löytyvät osoitteesta `/images/<tiedostonimi>`. React-komponentissa kuvan voi viitata esimerkiksi `src={`${import.meta.env.BASE_URL}images/kuva.jpg`}`.
-- Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml, llms.txt) viittaavat osoitteeseen `https://avuxi.ilmari-luukkainen.workers.dev/`.
+- Kaikki osoitteet (canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml, llms.txt, `.well-known/ard.json`) viittaavat osoitteeseen `https://avuxi.ilmari-luukkainen.workers.dev/`.
 
 ## Projektin rakenne
 
@@ -108,6 +108,7 @@ Ilmoituksen lähetys ei tee verkkopyyntöä palvelimelle eikä tallenna tietoja 
 .
 ├── index.html                     # HTML-pohja, meta-tiedot ja JSON-LD
 ├── public/                        # robots.txt, sitemap.xml, llms.txt, favicon.svg
+│   ├── .well-known/               # ard.json (yritys- ja palvelutiedot agenteille)
 │   └── images/                    # Valmis kansio sivuston kuville
 ├── src/
 │   ├── App.jsx                    # Sivun rakenne ja modaalien tila
@@ -164,4 +165,5 @@ Kun `avuxi.fi` on kytketty Cloudflareen ja **Domains → Production** on pääll
 - `public/robots.txt` (`Sitemap`)
 - `public/sitemap.xml` (`<loc>`)
 - `public/llms.txt` (`Linkit`-osion osoitteet)
+- `public/.well-known/ard.json` (`host.identifier`, `host.documentationUrl`, `publisher.identifier`, `entries[].url` ja `entries[].metadata`-osoitteet)
 - `README.md` (julkaisu-osoite)

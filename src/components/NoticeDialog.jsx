@@ -66,6 +66,13 @@ function NoticeDialog({ initialType = null, onClose }) {
     onClose()
   }
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      onClose()
+    }
+  }
+
   const handleBackdropClick = (event) => {
     if (event.target === event.currentTarget) onClose()
   }
@@ -76,6 +83,7 @@ function NoticeDialog({ initialType = null, onClose }) {
       className="quote-dialog notice-dialog"
       aria-labelledby="ilmoitus-title"
       onCancel={handleCancel}
+      onKeyDown={handleKeyDown}
       onClick={handleBackdropClick}
     >
       <div className="quote-dialog-panel">

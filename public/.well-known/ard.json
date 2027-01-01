@@ -1,0 +1,61 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Tili- ja Kiinteistö Avuxi Oy",
+    "identifier": "https://avuxi.ilmari-luukkainen.workers.dev/",
+    "documentationUrl": "https://avuxi.ilmari-luukkainen.workers.dev/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:avuxi.fi:avuxi",
+      "displayName": "Tili- ja Kiinteistö Avuxi Oy",
+      "type": "text/plain",
+      "url": "https://avuxi.ilmari-luukkainen.workers.dev/llms.txt",
+      "description": "Tili- ja Kiinteistö Avuxi Oy (Y-tunnus 2629219-5, perustettu 2014) tarjoaa taloyhtiöiden isännöintiä, teknistä isännöintiä, taloushallintoa ja yritysten kirjanpitopalveluja Uudessakaupungissa, Laitilassa, Uudenkaupungin lähialueilla ja koko Vakka-Suomessa.",
+      "representativeQueries": [
+        "Kuka isännöi taloyhtiötä Uudessakaupungissa?",
+        "Tarjoaako Avuxi kirjanpitopalveluja Laitilassa?",
+        "Miten pyydän tarjouksen isännöinnistä Vakka-Suomessa?"
+      ],
+      "capabilities": [
+        "isannointi",
+        "tekninen-isannointi",
+        "taloushallinto",
+        "yritysten-kirjanpito",
+        "tarjouspyynto"
+      ],
+      "tags": [
+        "Uusikaupunki",
+        "Laitila",
+        "Uudenkaupungin lähialueet",
+        "Vakka-Suomi",
+        "isännöinti",
+        "kirjanpito",
+        "taloyhtiö"
+      ],
+      "updatedAt": "2027-01-01T00:00:00+02:00",
+      "publisher": {
+        "identifier": "https://avuxi.ilmari-luukkainen.workers.dev/",
+        "displayName": "Tili- ja Kiinteistö Avuxi Oy",
+        "identityType": "domain"
+      },
+      "metadata": {
+        "businessId": "2629219-5",
+        "founded": "2014",
+        "ceo": "Jaana Luomaniemi",
+        "streetAddress": "Rauhankatu 2 LH 1",
+        "postalCode": "23500",
+        "addressLocality": "Uusikaupunki",
+        "addressCountry": "FI",
+        "telephone": "+358 40 757 8500",
+        "phone": "040 7578 500",
+        "email": "toimisto@avuxi.fi",
+        "areaServed": "Uusikaupunki, Laitila, Uudenkaupungin lähialueet, Vakka-Suomi",
+        "homepage": "https://avuxi.ilmari-luukkainen.workers.dev/",
+        "llmsTxt": "https://avuxi.ilmari-luukkainen.workers.dev/llms.txt",
+        "sitemap": "https://avuxi.ilmari-luukkainen.workers.dev/sitemap.xml",
+        "privacy": "Sivusto ei käytä evästeitä, selaintallennusta (Local Storage, Session Storage tai IndexedDB), analytiikkaa eikä ulkoisia skriptejä tai CDN-resursseja. Lomakkeet avaavat esitäytetyn sähköpostiviestin osoitteeseen toimisto@avuxi.fi; lomaketietoja ei lähetetä palvelimelle."
+      }
+    }
+  ]
+}
