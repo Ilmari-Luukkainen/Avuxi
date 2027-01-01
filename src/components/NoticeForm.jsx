@@ -25,6 +25,17 @@ const NOTICE_FORMS = {
     subject: 'Muuttoilmoitus',
     fields: [
       {
+        name: 'moveDirection',
+        label: 'Muuton suunta',
+        type: 'radio',
+        required: true,
+        hint: 'Valitse ensin, onko kyse sisään- vai ulosmuutosta.',
+        options: [
+          { value: 'sisaan', label: 'Sisäänmuutto' },
+          { value: 'ulos', label: 'Ulosmuutto' },
+        ],
+      },
+      {
         name: 'company',
         label: 'Taloyhtiö',
         type: 'text',
@@ -48,15 +59,9 @@ const NOTICE_FORMS = {
         label: 'Muuttavat sisään (uudet asukkaat)',
         type: 'textarea',
         rows: 2,
-        optional: true,
+        required: true,
         hint: 'Nimet ja tarvittaessa puhelinnumerot.',
-      },
-      {
-        name: 'leavingResidents',
-        label: 'Muuttavat pois (poistuvat asukkaat)',
-        type: 'textarea',
-        rows: 2,
-        optional: true,
+        dependsOn: { moveDirection: 'sisaan' },
       },
       {
         name: 'wishes',
@@ -64,6 +69,23 @@ const NOTICE_FORMS = {
         type: 'textarea',
         rows: 2,
         optional: true,
+        dependsOn: { moveDirection: 'sisaan' },
+      },
+      {
+        name: 'leavingResidents',
+        label: 'Muuttavat pois (poistuvat asukkaat)',
+        type: 'textarea',
+        rows: 2,
+        required: true,
+        dependsOn: { moveDirection: 'ulos' },
+      },
+      {
+        name: 'moveOutDetails',
+        label: 'Avaimen palautus tai muut poistumistiedot',
+        type: 'textarea',
+        rows: 2,
+        optional: true,
+        dependsOn: { moveDirection: 'ulos' },
       },
     ],
   },
@@ -264,8 +286,18 @@ const NOTICE_FORMS = {
   },
 }
 
-function getFields(type) {
+function getAllFields(type) {
   return [...NOTICE_FORMS[type].fields, ...COMMON_FIELDS]
+}
+
+function getFields(type, form = {}) {
+  return getAllFields(type).filter(
+    (field) =>
+      !field.dependsOn ||
+      Object.entries(field.dependsOn).every(
+        ([name, value]) => form[name] === value,
+      ),
+  )
 }
 
 function buildSubject(type, form) {
@@ -277,9 +309,16 @@ function buildSubject(type, form) {
 }
 
 function buildBody(type, form) {
-  return getFields(type)
+  return getFields(type, form)
     .filter((field) => form[field.name]?.trim())
-    .map((field) => `${field.label}: ${form[field.name].trim()}`)
+    .map((field) => {
+      const raw = form[field.name].trim()
+      const value =
+        field.type === 'radio' && field.options
+          ? field.options.find((option) => option.value === raw)?.label ?? raw
+          : raw
+      return `${field.label}: ${value}`
+    })
     .join('\n')
 }
 
@@ -293,12 +332,12 @@ function buildMailto(type, form) {
 
 function NoticeForm({ type, onBack }) {
   const spec = NOTICE_FORMS[type]
-  const fields = getFields(type)
   const formRef = useRef(null)
   const [form, setForm] = useState(() =>
-    Object.fromEntries(fields.map((field) => [field.name, ''])),
+    Object.fromEntries(getAllFields(type).map((field) => [field.name, ''])),
   )
   const [sent, setSent] = useState(false)
+  const fields = getFields(type, form)
 
   const mailtoHref = buildMailto(type, form)
 
@@ -310,7 +349,18 @@ function NoticeForm({ type, onBack }) {
         if (input instanceof HTMLInputElement) input.setCustomValidity('')
       }
     }
-    setForm((prev) => ({ ...prev, [name]: value }))
+    setForm((prev) =>
+      type === 'muutto' && name === 'moveDirection'
+        ? {
+            ...prev,
+            moveDirection: value,
+            newResidents: '',
+            wishes: '',
+            leavingResidents: '',
+            moveOutDetails: '',
+          }
+        : { ...prev, [name]: value },
+    )
     if (sent) setSent(false)
   }
 
@@ -400,63 +450,98 @@ function NoticeForm({ type, onBack }) {
 
           return (
             <div key={field.name} className="field">
-              <label htmlFor={id}>{label}</label>
-
-              {field.type === 'textarea' && (
-                <textarea
-                  id={id}
-                  name={field.name}
-                  rows={field.rows ?? 3}
-                  required={field.required}
-                  value={form[field.name]}
-                  onChange={handleChange}
-                  placeholder={field.placeholder}
+              {field.type === 'radio' ? (
+                <fieldset
+                  className="radio-field"
                   aria-describedby={hintId}
-                  autoFocus={isFirst}
-                  data-autofocus={isFirst ? '' : undefined}
-                />
-              )}
-
-              {field.type === 'select' && (
-                <select
-                  id={id}
-                  name={field.name}
-                  required={field.required}
-                  value={form[field.name]}
-                  onChange={handleChange}
-                  aria-describedby={hintId}
-                  autoFocus={isFirst}
-                  data-autofocus={isFirst ? '' : undefined}
                 >
-                  <option value="">{field.placeholder}</option>
-                  {field.options.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              )}
+                  <legend>{label}</legend>
+                  <div className="radio-options">
+                    {field.options.map((option, optionIndex) => (
+                      <label key={option.value} className="radio-option">
+                        <input
+                          type="radio"
+                          name={field.name}
+                          value={option.value}
+                          required={field.required}
+                          checked={form[field.name] === option.value}
+                          onChange={handleChange}
+                          autoFocus={isFirst && optionIndex === 0}
+                          data-autofocus={
+                            isFirst && optionIndex === 0 ? '' : undefined
+                          }
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {field.hint && (
+                    <p id={hintId} className="field-hint">
+                      {field.hint}
+                    </p>
+                  )}
+                </fieldset>
+              ) : (
+                <>
+                  <label htmlFor={id}>{label}</label>
 
-              {field.type !== 'textarea' && field.type !== 'select' && (
-                <input
-                  id={id}
-                  name={field.name}
-                  type={field.type}
-                  required={field.required}
-                  autoComplete={field.autoComplete}
-                  value={form[field.name]}
-                  onChange={handleChange}
-                  placeholder={field.placeholder}
-                  aria-describedby={hintId}
-                  autoFocus={isFirst}
-                  data-autofocus={isFirst ? '' : undefined}
-                />
-              )}
+                  {field.type === 'textarea' && (
+                    <textarea
+                      id={id}
+                      name={field.name}
+                      rows={field.rows ?? 3}
+                      required={field.required}
+                      value={form[field.name]}
+                      onChange={handleChange}
+                      placeholder={field.placeholder}
+                      aria-describedby={hintId}
+                      autoFocus={isFirst}
+                      data-autofocus={isFirst ? '' : undefined}
+                    />
+                  )}
 
-              {field.hint && (
-                <p id={hintId} className="field-hint">
-                  {field.hint}
-                </p>
+                  {field.type === 'select' && (
+                    <select
+                      id={id}
+                      name={field.name}
+                      required={field.required}
+                      value={form[field.name]}
+                      onChange={handleChange}
+                      aria-describedby={hintId}
+                      autoFocus={isFirst}
+                      data-autofocus={isFirst ? '' : undefined}
+                    >
+                      <option value="">{field.placeholder}</option>
+                      {field.options.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  {field.type !== 'textarea' && field.type !== 'select' && (
+                    <input
+                      id={id}
+                      name={field.name}
+                      type={field.type}
+                      required={field.required}
+                      autoComplete={field.autoComplete}
+                      value={form[field.name]}
+                      onChange={handleChange}
+                      placeholder={field.placeholder}
+                      aria-describedby={hintId}
+                      autoFocus={isFirst}
+                      data-autofocus={isFirst ? '' : undefined}
+                    />
+                  )}
+
+                  {field.hint && (
+                    <p id={hintId} className="field-hint">
+                      {field.hint}
+                    </p>
+                  )}
+                </>
               )}
             </div>
           )

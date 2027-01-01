@@ -3,7 +3,7 @@ const NOTICE_TYPES = [
     id: 'muutto',
     title: 'Muuttoilmoitus',
     description:
-      'Ilmoita asukasmuutoksesta, muuttopäivästä sekä sauna- ja pysäköintitoiveista.',
+      'Valitse sisään- tai ulosmuutto ja ilmoita muuttopäivä sekä muuton suuntaan sopivat tiedot.',
   },
   {
     id: 'vika',

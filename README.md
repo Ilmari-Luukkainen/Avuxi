@@ -70,7 +70,7 @@ Jos sähköpostiohjelma ei avaudu, lomake näyttää ilmoituksen ja linkin, joll
 
 **Ilmoitukset**-osio näyttää oletuksena vain esittelyn ja **Tee ilmoitus** -painikkeen. Painike avaa valintanäkymän, jossa ilmoitustyypit ovat piilossa, kunnes käyttäjä avaa sen. Ankkurilinkki `#ilmoitukset` on myös yläpalkissa ja mobiilivalikossa. Ilmoitustyyppejä on kuusi:
 
-1. **Muuttoilmoitus** – taloyhtiö, huoneistonumero, muuttopäivä, uudet ja poistuvat asukkaat sekä saunavuoro- ja pysäköintitoiveet.
+1. **Muuttoilmoitus** – ensin valinta sisään- tai ulosmuuton välillä, minkä jälkeen taloyhtiö, huoneistonumero ja muuttopäivä sekä valinnan mukaiset kentät: sisäänmuutossa uudet asukkaat ja saunavuoro-/pysäköintitoiveet, ulosmuutossa poistuvat asukkaat ja avaimen palautus / muut poistumistiedot.
 2. **Vikailmoitus** – taloyhtiö, sijainti/huoneisto, kuvaus, kiireellisyys ja huolto- tai päivystyshuomiot. Kiireellisissä tilanteissa näytetään ohje soittaa numeroon 040 7578 500 tai hätänumeroon 112.
 3. **Häiriöilmoitus** – taloyhtiö, ajankohta ja lyhyt kuvaus ilman henkilöiden nimiä tai syytöksiä.
 4. **Osakasmuutostyöilmoitus** – taloyhtiö, huoneisto, työn tyyppi ja arvioitu aikataulu.
