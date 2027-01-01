@@ -21,7 +21,7 @@ function BackToTop() {
     <button
       type="button"
       className={`back-to-top${visible ? ' is-visible' : ''}`}
-      aria-label="Takaisin sivun alkuun"
+      aria-label="Ylös – takaisin sivun alkuun"
       onClick={handleClick}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

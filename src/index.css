@@ -15,6 +15,7 @@
   --color-accent: #2f6b5f;
   --color-accent-soft: #e4efeb;
   --color-border: #dbe2e8;
+  --color-control-border: #6e7f8f;
 
   --shadow-sm: 0 1px 2px rgba(20, 42, 61, 0.06),
     0 4px 12px rgba(20, 42, 61, 0.05);
@@ -197,7 +198,7 @@ h2 {
 .button-ghost {
   background-color: transparent;
   color: var(--color-primary);
-  border-color: rgba(29, 58, 82, 0.3);
+  border-color: var(--color-control-border);
 }
 
 .button-ghost:hover {
@@ -331,7 +332,7 @@ h2 {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 10px;
   background-color: var(--color-surface);
   color: var(--color-primary);
@@ -372,19 +373,100 @@ h2 {
    ========================================================================== */
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 7vw, 5.5rem);
   background-color: var(--color-primary-dark);
-  background-image: linear-gradient(
-      105deg,
-      rgba(13, 28, 42, 0.93) 0%,
-      rgba(13, 28, 42, 0.8) 48%,
-      rgba(13, 28, 42, 0.52) 100%
-    ),
-    var(--hero-image, none);
+  color: #ffffff;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--hero-image, none);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center 62%;
-  color: #ffffff;
+  transform-origin: center 62%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(
+    105deg,
+    rgba(13, 28, 42, 0.93) 0%,
+    rgba(13, 28, 42, 0.8) 48%,
+    rgba(13, 28, 42, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+/* Avausanimaatio: kuva asettuu paikalleen ja sisältö nousee kevyesti sisään.
+   Oletustila on valmis näkymä; animaatiot aktivoituvat vain, jos liike on sallittu. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: hero-image-settle 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  .hero .eyebrow {
+    --hero-rise: 18px;
+    animation: hero-fade-rise 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.18s both;
+  }
+
+  .hero h1 {
+    --hero-rise: 28px;
+    animation: hero-rise 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s both;
+  }
+
+  .hero-slogan {
+    --hero-rise: 24px;
+    animation: hero-fade-rise 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s both;
+  }
+
+  .hero-actions {
+    --hero-rise: 18px;
+    animation: hero-fade-rise 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s both;
+  }
+
+  .hero-card {
+    --hero-rise: 40px;
+    animation: hero-fade-rise 1.05s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.95s both;
+  }
+
+  @keyframes hero-image-settle {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translateY(var(--hero-rise, 16px));
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes hero-fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--hero-rise, 16px));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 .hero-grid {
@@ -955,7 +1037,7 @@ h2 {
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 50%;
   background-color: var(--color-surface);
   color: var(--color-primary-dark);
@@ -1024,7 +1106,7 @@ h2 {
   gap: 0.15rem;
   width: 100%;
   padding: 1.05rem 3rem 1.05rem 1.15rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
   color: var(--color-primary-dark);
@@ -1091,7 +1173,7 @@ h2 {
 .field textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #c9d3dc;
+  border: 1px solid var(--color-control-border);
   border-radius: 10px;
   background-color: var(--color-surface);
   color: var(--color-ink);
@@ -1100,10 +1182,16 @@ h2 {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #556677;
+  opacity: 1;
+}
+
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: #a9b8c4;
+  border-color: var(--color-muted);
 }
 
 .field input:focus-visible,
@@ -1354,8 +1442,9 @@ h2 {
 }
 
 .back-to-top:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-primary-dark), var(--shadow-md);
 }
 
 .back-to-top svg {
@@ -1410,12 +1499,11 @@ h2 {
 }
 
 @media (max-width: 860px) {
-  .hero {
+  .hero::after {
     background-image: linear-gradient(
-        rgba(13, 28, 42, 0.86),
-        rgba(13, 28, 42, 0.78)
-      ),
-      var(--hero-image, none);
+      rgba(13, 28, 42, 0.86),
+      rgba(13, 28, 42, 0.78)
+    );
   }
 
   .menu-toggle {
@@ -1492,6 +1580,8 @@ h2 {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

@@ -12,6 +12,7 @@ function QuoteFormDialog({ onClose }) {
 
     const previouslyFocused = document.activeElement
     const previousOverflow = document.body.style.overflow
+    const previousScrollY = window.scrollY
     document.body.style.overflow = 'hidden'
 
     if (typeof dialog.showModal === 'function') {
@@ -21,28 +22,41 @@ function QuoteFormDialog({ onClose }) {
     }
 
     const focusTarget = dialog.querySelector('[data-autofocus]')
-    if (focusTarget) focusTarget.focus()
+    if (focusTarget) focusTarget.focus({ preventScroll: true })
 
     return () => {
       document.body.style.overflow = previousOverflow
       if (dialog.open && typeof dialog.close === 'function') {
-        dialog.close()
+        dialog.close({ preventScroll: true })
+      } else {
+        dialog.removeAttribute('open')
       }
+
       const openerIsVisible =
         previouslyFocused instanceof HTMLElement &&
+        previouslyFocused !== document.body &&
+        previouslyFocused !== document.documentElement &&
         previouslyFocused.isConnected &&
         previouslyFocused.getClientRects().length > 0
 
-      if (openerIsVisible) {
-        previouslyFocused.focus()
-      } else {
-        const menuToggle = document.querySelector('.menu-toggle')
-        if (
-          menuToggle instanceof HTMLElement &&
-          menuToggle.getClientRects().length > 0
-        ) {
-          menuToggle.focus()
-        }
+      const menuToggle = document.querySelector('.menu-toggle')
+      const restoreTarget = openerIsVisible
+        ? previouslyFocused
+        : menuToggle instanceof HTMLElement &&
+            menuToggle.getClientRects().length > 0
+          ? menuToggle
+          : null
+
+      if (restoreTarget && document.activeElement !== restoreTarget) {
+        restoreTarget.focus({ preventScroll: true })
+      }
+
+      if (window.scrollY !== previousScrollY) {
+        const previousScrollBehavior =
+          document.documentElement.style.scrollBehavior
+        document.documentElement.style.scrollBehavior = 'auto'
+        window.scrollTo(0, previousScrollY)
+        document.documentElement.style.scrollBehavior = previousScrollBehavior
       }
     }
   }, [])
@@ -55,7 +69,7 @@ function QuoteFormDialog({ onClose }) {
     if (!hasChosenTopic.current) return
 
     const focusTarget = dialogRef.current?.querySelector('[data-autofocus]')
-    if (focusTarget) focusTarget.focus()
+    if (focusTarget) focusTarget.focus({ preventScroll: true })
   }, [topic])
 
   const handleCancel = (event) => {
@@ -106,7 +120,6 @@ function QuoteFormDialog({ onClose }) {
                 type="button"
                 className="quote-choice"
                 data-autofocus
-                autoFocus
                 onClick={() => setTopic('isannointi')}
               >
                 <span className="quote-choice-title">Isännöinti</span>

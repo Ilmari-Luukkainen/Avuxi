@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const NAV_LINKS = [
   { href: '#palvelut', label: 'Palvelut' },
@@ -10,12 +10,16 @@ const NAV_LINKS = [
 
 function Navbar({ onOpenQuoteForm }) {
   const [open, setOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButtonRef.current?.focus()
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
@@ -45,6 +49,7 @@ function Navbar({ onOpenQuoteForm }) {
         </a>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="menu-toggle"
           aria-expanded={open}
